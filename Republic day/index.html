@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity in Diversity | Republic Day 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700;900&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #128807;
+            --navy: #000080;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #050505;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Animated Background Particles */
+        #bg-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+        }
+
+        /* Rotating Chakra in Background */
+        .chakra-bg {
+            position: absolute;
+            width: 80vh;
+            height: 80vh;
+            opacity: 0.05;
+            z-index: 0;
+            animation: rotateChakra 30s linear infinite;
+        }
+
+        @keyframes rotateChakra {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Premium Glass Card */
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4rem 3rem;
+            border-radius: 40px;
+            text-align: center;
+            width: 90%;
+            max-width: 650px;
+            transform-style: preserve-3d;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            transition: transform 0.1s ease;
+        }
+
+        .subtitle {
+            color: var(--saffron);
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Morphing Text Styles */
+        .morph-container {
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #morph-text {
+            font-size: 3.5rem;
+            font-family: 'Noto Sans', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(to bottom, var(--saffron), #fff, var(--green));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.2));
+        }
+
+        .lang-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            opacity: 0.5;
+            margin-top: 10px;
+        }
+
+        /* Music Visualizer */
+        .visualizer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 30px;
+            gap: 4px;
+            margin: 25px 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .bar {
+            width: 4px;
+            background: var(--white);
+            border-radius: 2px;
+        }
+
+        .bar.active { animation: bounce 0.5s ease-in-out infinite alternate; }
+        .bar:nth-child(1) { height: 10px; background: var(--saffron); animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 20px; background: var(--white); animation-delay: 0.3s; }
+        .bar:nth-child(3) { height: 15px; background: var(--green); animation-delay: 0.2s; }
+        .bar:nth-child(4) { height: 25px; background: var(--saffron); animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            from { transform: scaleY(0.5); }
+            to { transform: scaleY(1.5); }
+        }
+
+        .btn-celebrate {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.4s;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        .btn-celebrate:hover {
+            background: white;
+            color: var(--navy);
+            box-shadow: 0 0 30px rgba(255,255,255,0.4);
+        }
+
+        .fade-out { opacity: 0; transform: scale(0.9) translateY(-20px); filter: blur(10px); }
+        
+        /* Interactive Trail */
+        .trail {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    
+    <img class="chakra-bg" src="https://upload.wikimedia.org/wikipedia/commons/1/17/Ashoka_Chakra.svg">
+
+    <main class="glass-card" id="card">
+        <p class="subtitle">PROUD TO BE INDIAN</p>
+        
+        <div class="morph-container">
+            <h1 id="morph-text">Happy Republic Day</h1>
+            <p id="lang-label" class="lang-tag">English</p>
+        </div>
+
+        <div class="visualizer" id="visualizer">
+            <div class="bar active"></div>
+            <div class="bar active"></div>
+            <div class="bar active"></div>
+            <div class="bar active"></div>
+            <div class="bar active"></div>
+        </div>
+
+        <button class="btn-celebrate" onclick="togglePatriotism()">JAI HIND</button>
+        
+        <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.4;">Celebrating 77 Years of the Constitution</p>
+    </main>
+
+    <audio id="anthem" loop>
+        <source src="rep.mpeg" type="audio/ogg">
+    </audio>
+
+    <script>
+        const wishes = [
+            { t: "Happy Republic Day", l: "English" },
+            { t: "गणतंत्र दिवस की शुभकामनाएं", l: "Hindi" },
+            { t: "ಗಣರಾಜ್ಯೋತ್ಸವದ ಶುಭಾಶಯಗಳು", l: "Kannada" },
+            { t: "குடியரசு தின வாழ்த்துகள்", l: "Tamil" },
+            { t: "ప్రజాస్వామ్య దినోత్సవ శుభాకాంక్షలు", l: "Telugu" },
+            { t: "प्रজাতন্ত্র দিবসের শুভেচ্ছা", l: "Bengali" },
+            { t: "ਗਣਤੰਤਰ ਦਿਵਸ ਦੀਆਂ ਮੁਬਾਰਕਾਂ", l: "Punjabi" },
+            { t: "ગણતંત્ર દિવસની શુભકામનાઓ", l: "Gujarati" },
+            { t: "गणतन्त्र दिवस की हार्दिक शुभकामनाएं", l: "Sanskrit" },
+            { t: "प्रजासत्ताक दिनाच्या शुभेच्छा", l: "Marathi" },
+            { t: "റിപ്പബ്ലിക് ദിനാശംസകൾ", l: "Malayalam" },
+            { t: "गणतन्त्र दिवसको शुभकामना", l: "Nepali" },
+            { t: "गणतंत्र दिवस के हार्दिक शुभकामना", l: "Bhojpuri" }
+        ];
+
+        let index = 0;
+        const textEl = document.getElementById('morph-text');
+        const langEl = document.getElementById('lang-label');
+        const card = document.getElementById('card');
+        const audio = document.getElementById('anthem');
+        const viz = document.getElementById('visualizer');
+
+        // 1. Morphing Logic
+        function rotateText() {
+            textEl.classList.add('fade-out');
+            setTimeout(() => {
+                index = (index + 1) % wishes.length;
+                textEl.innerText = wishes[index].t;
+                langEl.innerText = wishes[index].l;
+                textEl.classList.remove('fade-out');
+            }, 600);
+        }
+        setInterval(rotateText, 3000);
+
+        // 2. 3D Tilt Effect
+        document.addEventListener('mousemove', (e) => {
+            let x = (window.innerWidth / 2 - e.pageX) / 30;
+            let y = (window.innerHeight / 2 - e.pageY) / 30;
+            card.style.transform = `rotateX(${y}deg) rotateY(${-x}deg)`;
+            
+            // Mouse Trail
+            createTrail(e.pageX, e.pageY);
+        });
+
+        function createTrail(x, y) {
+            const colors = ['#FF9933', '#FFFFFF', '#128807'];
+            const div = document.createElement('div');
+            div.className = 'trail';
+            div.style.left = x + 'px';
+            div.style.top = y + 'px';
+            div.style.background = colors[Math.floor(Math.random()*3)];
+            document.body.appendChild(div);
+            
+            setTimeout(() => {
+                div.style.opacity = '0';
+                div.style.transform = 'scale(0.1)';
+                setTimeout(() => div.remove(), 500);
+            }, 100);
+        }
+
+        // 3. Audio & Celebration Trigger
+        let playing = false;
+        function togglePatriotism() {
+            if(!playing) {
+                audio.play();
+                viz.style.opacity = "1";
+                document.querySelector('.btn-celebrate').innerText = "PAUSE ANTHEM";
+                playing = true;
+            } else {
+                audio.pause();
+                viz.style.opacity = "0";
+                document.querySelector('.btn-celebrate').innerText = "JAI HIND";
+                playing = false;
+            }
+        }
+
+        // 4. Background Canvas Particles
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y > canvas.height) this.y = 0;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for(let i=0; i<100; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
